@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI Vibe Coder/Week 1.md",
+                "file": "_AI Engineer Agentic Track/Week 1.md",
                 "mode": "source",
                 "source": false
               },
@@ -41,7 +41,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -180,8 +182,12 @@
       "bases:Create new base": false
     }
   },
-  "active": "2f1605cea4abbafe",
+  "active": "6f95e0cf0dd2082d",
   "lastOpenFiles": [
+    "_AI Engineer Production Track/Week 1.md",
+    "_AI Engineer Core Track/Week 1.md",
+    "_AI Engineer Agentic Track/Week 1.md",
+    "AI Vibe Coder/Week 1.md",
     "AI Vibe Coder/Archive Images/Pasted image 20260428163222.png",
     "AI Vibe Coder/Archive Images/Pasted image 20260428163118.png",
     "AI Vibe Coder/Archive Images/Pasted image 20260428161638.png",
@@ -189,23 +195,21 @@
     "AI Vibe Coder/Archive Images/Pasted image 20260428155616.png",
     "AI Vibe Coder/Archive Images/Pasted image 20260428155259.png",
     "AI Vibe Coder/Archive Images",
-    "AI Vibe Coder/Week 1.md",
     "AI Builder/1. Automate Workflows in n8n Cloud.md",
     "AI Builder/Archive Images/Pasted image 20260423120209.png",
     "AI Builder/Archive Images/Pasted image 20260422165930.png",
     "LLMs Mastery",
     "AI Builder/Archive Images/Pasted image 20260422195442.png",
     "AI Builder/Archive Images/Pasted image 20260422193940.png",
-    "AI Builder/Archive Images/Pasted image 20260422193357.png",
     "LangChain",
     "LangChain Mastery",
     "Guide to Custom GPTs and Actions",
     "AI Builder/Archive Images",
     "Testing AI Apps (QA)/4. Basics of DeepEval.md",
-    "AI Engineer Agentic Track",
+    "_AI Engineer Agentic Track",
     "AI Builder",
-    "AI Engineer Production Track",
-    "AI Engineer Core Track",
+    "_AI Engineer Production Track",
+    "_AI Engineer Core Track",
     "Untitled.md",
     "Testing AI Apps (QA)/3. Environment setup for LLM Evaluation.md",
     "Testing AI Apps (QA)/2. Running LLM locally using Ollama.md",

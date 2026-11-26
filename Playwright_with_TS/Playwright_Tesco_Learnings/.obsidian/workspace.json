@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Mocks, APIs/8. API Mocking and Test Fixtures.md",
+                "file": "Playwright Concepts/Concepts.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "8. API Mocking and Test Fixtures"
+              "title": "Concepts"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "loop",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -76,7 +76,8 @@
               "title": "Bookmarks"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "horizontal",
@@ -187,14 +188,16 @@
   },
   "active": "13d8ef62b568d69f",
   "lastOpenFiles": [
-    "Framework Architecture/Tesco Framework.md",
+    "Mocks, APIs/7. API Mocking and Test Fixtures.md",
+    "Mocks, APIs/6. Mock Timing - Registering Routes Before or After `page.goto()`.md",
+    "Mocks, APIs/5. Playwright API Testing & Route-Based Assertions.md",
     "Mocks, APIs/8. API Mocking and Test Fixtures.md",
+    "Framework Architecture/Tesco Framework.md",
     "Mocks, APIs/Untitled.md",
     "Mocks, APIs/7. Mock Timing - Registering Routes Before or After `page.goto()`.md",
     "Mocks, APIs/6. Playwright API Testing & Route-Based Assertions.md",
     "Mocks, APIs/1.Regex , globs and patterns.md",
     "Mocks, APIs/1. Globs and Patterns.md",
-    "Mocks, APIs/5. Playwright API Testing & Route-Based Assertions.md",
     "Mocks, APIs/4. How Mocks are Registered and Matched.md",
     "Mocks, APIs/3. Root Cause of confusion.md",
     "Mocks, APIs/2. Handler Registration Order VS Runtime Call Order.md",
@@ -222,8 +225,6 @@
     "Archive Screenshots/Pasted image 20260721224213.png",
     "Archive Screenshots/Pasted image 20260721210657.png",
     "DONE_ButhMayhew_Course2/5. Customizing the Playwright config.md",
-    "DONE_ButhMayhew_Course2/4. Mocking and Emulation in Playwright.md",
-    "DONE_ButchMayhew_Course1/3. Creating Tests with Playwrighta.md",
     "Archive Screenshots/Pasted image 20260705023102.png",
     "Archive Screenshots/Pasted image 20260705023536.png",
     "Archive Screenshots/Pasted image 20260705023204.png",
