@@ -4,21 +4,17 @@
     "type": "split",
     "children": [
       {
-        "id": "aacd3b5777fb4ccf",
+        "id": "14d9fe720cbd49b3",
         "type": "tabs",
         "children": [
           {
-            "id": "13d8ef62b568d69f",
+            "id": "fae16e259f7eae4d",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Playwright Concepts/Concepts.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "Concepts"
+              "title": "New tab"
             }
           }
         ]
@@ -55,7 +51,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "loop",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -76,8 +72,7 @@
               "title": "Bookmarks"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "horizontal",
@@ -186,8 +181,14 @@
       "bases:Create new base": false
     }
   },
-  "active": "13d8ef62b568d69f",
+  "active": "24b926d5d1702a72",
   "lastOpenFiles": [
+    "Playwright Concepts/Concepts.md",
+    "Playwright Concepts 2/Playwright Network and Typescript Concepts - Learning Guide.md",
+    "Playwright Concepts 2/Untitled.md",
+    "Playwright Concepts 2",
+    "Playwright Concept 2",
+    "Untitled",
     "Mocks, APIs/7. API Mocking and Test Fixtures.md",
     "Mocks, APIs/6. Mock Timing - Registering Routes Before or After `page.goto()`.md",
     "Mocks, APIs/5. Playwright API Testing & Route-Based Assertions.md",
@@ -202,7 +203,6 @@
     "Mocks, APIs/3. Root Cause of confusion.md",
     "Mocks, APIs/2. Handler Registration Order VS Runtime Call Order.md",
     "Mocks, APIs/1. Playwright API Mocking - Foundations.md",
-    "Playwright Concepts/Concepts.md",
     "Playwright Concepts",
     "Mocks, APIs",
     "Framework Architecture",
@@ -221,10 +221,8 @@
     "Pasted image 20260721233534.png",
     "Archive Screenshots/Pasted image 20260721233425.png",
     "DONE_ButhMayhew_Course2/6. Handling Complex scenarios and Interactions in Playwright.md",
-    "DONE_ButhMayhew_Course2/3. Fixtures in Playwright.md",
     "Archive Screenshots/Pasted image 20260721224213.png",
     "Archive Screenshots/Pasted image 20260721210657.png",
-    "DONE_ButhMayhew_Course2/5. Customizing the Playwright config.md",
     "Archive Screenshots/Pasted image 20260705023102.png",
     "Archive Screenshots/Pasted image 20260705023536.png",
     "Archive Screenshots/Pasted image 20260705023204.png",

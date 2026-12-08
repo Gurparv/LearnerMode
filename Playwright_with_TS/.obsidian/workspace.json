@@ -13,15 +13,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Playwright_Tesco_Learnings/Framework Architecture/Tesco Framework.md",
+                "file": "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 6.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Tesco Framework"
+              "title": "Chapter 6"
+            }
+          },
+          {
+            "id": "ab650a7ac82847a2",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 5.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Chapter 5"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -185,9 +200,27 @@
       "bases:Create new base": false
     }
   },
-  "active": "cb2d2f513535b7ae",
+  "active": "ab650a7ac82847a2",
   "lastOpenFiles": [
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 2.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 1.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 6.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208124417.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208124403.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208122104.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208122046.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208121137.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208121123.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261208121105.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261207182049.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261207181343.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 5.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261207170019.png",
+    "Playwright_Tesco_Learnings/Mocks, APIs/1. Globs and Patterns.md",
+    "Playwright_Tesco_Learnings/Framework Architecture/Tesco Framework.md",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/4. Maintaining Playwright Tests.md",
+    "Playwright_Tesco_Learnings/Playwright Concepts 2/Playwright Network and Typescript Concepts - Learning Guide.md",
+    "Playwright_Tesco_Learnings/Playwright Concepts 2",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/3. Creating Tests with Playwrighta.md",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/2. Playwright Installation and Configuration.md",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/1. Introduction.md",
@@ -195,7 +228,6 @@
     "Playwright_Tesco_Learnings/Mocks, APIs/7. API Mocking and Test Fixtures.md",
     "Playwright_Tesco_Learnings/Mocks, APIs/6. Mock Timing - Registering Routes Before or After `page.goto()`.md",
     "Playwright_Tesco_Learnings/Mocks, APIs/1. Playwright API Mocking - Foundations.md",
-    "Playwright_Tesco_Learnings/Mocks, APIs/1. Globs and Patterns.md",
     "Playwright_Tesco_Learnings/Playwright Concepts/Concepts.md",
     "Playwright_JS/1. First Steps/Some common scripts.md",
     "Playwright_JS/1. First Steps/Javascript basics to know.md",
@@ -206,13 +238,6 @@
     "Playwright_JS/1. First Steps/Environment + Installation.md",
     "Playwright_JS/4. Industry_Grade_Elite_Level_Framework/Elite Framework.md",
     "Playwright_JS/3. Basic Automation Framework/2. Page Object Model.md",
-    "Playwright_JS/3. Basic Automation Framework/1. Basics.md",
-    "Playwright_JS/2.A Playwright JS Features/TODOGetting Started - VS Code.md",
-    "Playwright_JS/TODO_Smart Test Orchestration/Test orchestration.md",
-    "Playwright_JS/TODO_Playwright Utilities/Utilities Idea.md",
-    "Playwright_JS/TODO_Parallel Execution/1. How to know browser load testcase is taking..md",
-    "Playwright_JS/TEST-YOURSELF/Playwright Detail Syllabus.md",
-    "Playwright_JS/Scenarios/12. Other things i dont understand that much.md",
     "Playwright_JS/Playwright_JS_ME_INPROGRESS/Playwright Test",
     "Playwright_JS/Playwright_JS_ME_INPROGRESS"
   ]

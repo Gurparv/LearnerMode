@@ -20,8 +20,21 @@
               "icon": "lucide-file",
               "title": "Day 1"
             }
+          },
+          {
+            "id": "cc589ac12a118b2e",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.15.1"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.15.1"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -182,7 +195,7 @@
       "bases:Create new base": false
     }
   },
-  "active": "6f95e0cf0dd2082d",
+  "active": "cc589ac12a118b2e",
   "lastOpenFiles": [
     "Week 1/Day 1.md",
     "Week 3",

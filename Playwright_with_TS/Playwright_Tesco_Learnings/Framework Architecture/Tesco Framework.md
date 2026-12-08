@@ -76,7 +76,7 @@ import {test as base, type Page} from '@playwright/test';
 import {API_ROUTES} from './apiRoutes';
 import { colleagueUserProfile} from './fixtures/UserProfiles/colleagueUserProfile';
 
-export interfact MockApi {
+export interface MockApi {
 	intercept:  (pattern: string, data: unknown, method?: string, status?: number) => Promise<void>;
 	error : (pattern: string, status: number) => Promise<void>;
 	abort : (pattern: string) => Promise<void>;

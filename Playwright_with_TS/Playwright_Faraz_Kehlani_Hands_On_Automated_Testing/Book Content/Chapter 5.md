@@ -10,7 +10,7 @@ As such, we will cover the following topics in the chapter:
 1. [[#Examining built-in fixtures]]
 2. [[#Creating custom fixtures]]
 3. [[#Understanding fixture scope and life cycle]]
-4. Practical fixture examples
+4. [[#Practical fixture examples]]
 
 ## Examining built-in fixtures
 Built-in fixtures are handy tools that come ready-to-use with the Playwright Test framework. They are prepackaged helpers that take care of common tasks such as setting up and tearing down browsers, pages, and contexts.
@@ -205,5 +205,186 @@ So far, we’ve looked at what fixtures are, how to use the built-in ones, and h
 
 Fixture scope and life cycle concepts define the boundaries of a fixture’s existence: whether it’s spun up fresh for every test, or reused across multiple tests in the same worker. Getting this right can mean the difference between a slow, flaky suite and one that runs smoothly at scale.
 
+A fixture’s scope defines how long its resource stays active and how it’s shared across tests during a run.
+Playwright offers two fixture scopes, `test` and `worker`, each designed for different scenarios:
 
+1. Test: The test scope is the default and provides the strongest isolation. A fixture with test scope is created and cleaned up for each individual test, so every test gets a brand-new instance of the resource. Eg `page` fixture. The trade-off is performance: creating and tearing down resources for every test can slow things down, especially in larger test suites.
+2. Worker: The worker scope offers a middle ground between isolation and performance. A fixture with worker scope is created once per worker process and then shared across all tests running in that worker. A worker in Playwright is a single Node.js process that runs multiple tests in sequence, and you can run multiple workers in parallel (using the -- workers option) to speed things up.The built-in `browser` fixture is worker-scoped
+
+Fixture life cycle
+The fixture life cycle describes the journey a fixture goes through during test execution: its setup, use, and cleanup. Playwright takes care of these steps automatically, so resources such as browsers, pages, or custom objects are managed efficiently:
+
+![[Pasted image 20261207170019.png]]
+
+## Practical fixture examples
+we’ll walk through practical examples that demonstrate how to apply fixtures in real-world testing scenarios. We’ll explore how to chain fixtures together for a logged-in workflow, detect broken images automatically, and capture console logs right at page load.
+
+### 1. Creating a page object fixture that depends on a logged-in user fixture
+
+As we have learned, fixtures act like helpers that automatically provide reusable objects (including page objects) to your tests. Without fixtures, you’d have to manually create and initialize your page objects inside every single test. That works for small projects, but quickly becomes repetitive and hard to maintain. Fixtures solve this problem by letting you define page objects once and then injecting them into any test that needs them. This combination (POM for structure and fixtures for automation) gives you easyto-maintain test suites.
+
+```Typescript title="LoginPage.ts"
+// pages/LoginPage.ts
+import { Page, Locator } from '@playwright/test';
+export class LoginPage {
+ private readonly page: Page;
+ private readonly usernameInput: Locator;
+ private readonly passwordInput: Locator;
+ private readonly submitButton: Locator;
+ constructor(page: Page) {
+ this.page = page;
+ this.usernameInput = page.getByPlaceholder('Username');
+ this.passwordInput = page.getByPlaceholder('Password');
+ this.submitButton = page.getByRole('button', { name: 'Login'
+ }
+ async navigate() {
+ await this.page.goto('https://www.saucedemo.com/');
+ }
+ async login(username: string, password: string) {
+ await this.usernameInput.fill(username);
+ await this.passwordInput.fill(password);
+ await this.submitButton.click();
+ }
+ }
+```
+Here, the class encapsulates all the details of how the login page works. Tests don’t care about locators or which button submits the form: they just call `loginPage.login('user', 'pass')`.
+
+Then, they create a fixture for it:
+```Typescript title="fixures/login.fixture.ts"
+import { test as base } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+export const test = base.extend({
+ loginPage: async ({ page }, use) => {
+ const loginPage = new LoginPage(page);
+ await loginPage.navigate();
+ await use(loginPage);
+ },
+});
+export { expect } from '@playwright/test';
+```
+
+This fixture ensures that any test that declares `loginPage` as a dependency will automatically get an initialized `LoginPage` instance. You don’t need to repeat setup logic across multiple tests:
+
+```Typescript title=" tests/dashboard.spec.ts"
+// tests/dashboard.spec.ts
+import { test, expect } from '../fixtures/login.fixture';
+test('login test', async ({ loginPage }) => {
+ await loginPage.login('standard_user', 'secret_sauce');
+ await expect(loginPage.page).toHaveURL('https://www.saucedemo.c
+})
+```
+
+## Building a fixture to test for broken images
+To help lock in your understanding of fixtures, let’s build one that checks a page for any images that might be causing issues. This test is designed to fail because the target website (https://withbugs.practicesoftwaretesting.com/#/) intentionally contains broken images. The test output will clearly report the URL of the broken image and its HTTP status, which confirms that our new fixture is working perfectly.
+
+```Typescript title="image-validator.fixture.ts"
+// fixtures/image-validator.fixture.ts
+import { test as base, expect } from '@playwright/test';
+/**
+* Provides a function to check for broken images by examining src
+* attributes, HTTP status codes, and image content validity.
+*/
+
+export const test = base.extend({
+ imageValidator: async ({ page }, use) => {
+ const validateImages = async () => {
+ const allImages = await page.locator('img').all();
+ const brokenImages = [];
+ for (const img of allImages) {
+ const src = await img.getAttribute('src');
+ if (!src) {
+ brokenImages.push({
+ src: 'Missing src attribute',
+ status: 'N/A'
+ });
+ continue;
+ }
+ const absoluteSrc = new URL(src, page.url()).href;
+
+ try {
+ const response = await page.request.get(absoluteSrc);
+ if (!response.ok()) {
+ brokenImages.push({
+ src: absoluteSrc,
+ status: response.status()
+ });
+ } else {
+ const isCorrupted = await img.evaluate(image => image
+ if (isCorrupted) {
+ brokenImages.push({
+ src: absoluteSrc,
+ status: 'OK but corrupted (naturalWidth is 0)'
+ });
+ }
+ }
+ } catch (error) {
+ brokenImages.push({
+ src: absoluteSrc,
+ status: `Error: ${error.message}`
+ });
+ }
+ }
+ const errorMessage = `Found ${brokenImages.length} broken`;
+	expect(brokenImages, errorMessage).toEqual([]);
+ };
+ await use(validateImages);
+ },
+});
+```
+
+This fixture contains a validateImages() function that handles the main
+logic for checking images on a page. It starts by locating all <img> elements
+with a locator, then goes through each one to verify its validity.
+For every image, it first checks whether the src attribute is missing. If it is,
+the image is logged as broken. If a src attribute is present, the function
+builds an absolute URL and sends a network request to confirm the response
+status. Any unsuccessful responses (such as 404) mark the image as broken.
+
+```
+Keep in mind that this code checks each image sequentially
+(one after another). This means that if a page has many
+images (say, hundreds), the test will take longer to finish,
+since each image validation must complete before the next
+one starts. For pages with many images, you could improve
+performance by running image checks in parallel using the
+Promise.all() method. Feel free to check out this resource if
+you wish to delve deeper:
+http://mdn.io/Promise/all.
+```
+
+Even when the network request succeeds, the fixture performs an additional
+check in the browser: it inspects the image’s naturalWidth property. A value
+of 0 means the image content is invalid and therefore treated as broken.
+All detected issues are collected in an array. If the array isn’t empty, the test
+fails and provides a clear error message listing each broken image.
+
+### Creating a fixture to check for console logs on page load
+```Typescript title="console.fixture.ts"
+// fixtures/console.fixture.ts
+import { test as base, expect } from '@playwright/test';
+
+/**
+* Checks for console logs on page load
+*/
+export const test = base.extend({
+  noConsoleErrors: async ({ page }, use) => {
+    const consoleErrors = [];
+
+    // Set up a listener for the 'console' event.
+    page.on('console', msg => {
+      // Check if the message type is 'error'.
+      if (msg.type() === 'error') {
+        consoleErrors.push('\n' + msg.text());
+      }
+    });
+
+    // Use the fixture in the test. The test code will run here.
+    await use();
+
+    // After the test, assert that no console errors were logged.
+    // This part is the "teardown" of the fixture.
+    expect(consoleErrors, `Unexpected console errors: ${consoleErrors.join()}`).toHaveLength(0);
+  },
+});
+```
 

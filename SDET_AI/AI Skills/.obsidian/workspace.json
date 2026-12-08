@@ -20,8 +20,21 @@
               "icon": "lucide-file",
               "title": "Week 1"
             }
+          },
+          {
+            "id": "d438c67bf3cc9fad",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.15.1"
+              },
+              "icon": "lucide-book-up",
+              "title": "Release Notes 1.15.1"
+            }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -182,7 +195,7 @@
       "bases:Create new base": false
     }
   },
-  "active": "6f95e0cf0dd2082d",
+  "active": "d438c67bf3cc9fad",
   "lastOpenFiles": [
     "_AI Engineer Production Track/Week 1.md",
     "_AI Engineer Core Track/Week 1.md",
