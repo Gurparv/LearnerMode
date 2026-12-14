@@ -547,3 +547,12 @@ Then make your tests faster by
 
 Now that we have fast and reliable tests in Continuous Integration, in the next few chapters, we will see how to customize Playwright to our needs, extending its behavior, use fixtures, then emulation.
 
+## Footnotes
+1
+Cypress vs Selenium vs Playwright vs Puppeteer speed comparison by Giovani Rago: https://www.checklyhq.com/blog/cypress-vs-selenium-vs-playwright-vs-puppeteer-speed-comparison/.
+2
+Make Your Jest Tests up to 20% Faster by Changing a Single Setting https://ivantanev.com/make-jest-faster
+3
+Look for Speed Index, First Contentful Paint, unused JavaScript.
+4
+https://www.checklyhq.com/blog/why-page-goto-is-slowing-down-your-playwright-test
