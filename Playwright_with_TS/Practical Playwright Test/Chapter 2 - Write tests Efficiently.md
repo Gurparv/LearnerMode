@@ -4,13 +4,9 @@ One specificity of Playwright Test is that it is based on fixtures. You can see 
 We perform tests or automation on a page, that comes from an isolated context from a browser.
 
 Another way to put it:
-
 - Browser is Chromium, Firefox, WebKit…
-    
 - Context is an incognito session
-    
 - Page is a tab in this session
-    
 
 Without fixtures, you’ll have to create a page (with its isolated context) on each test. We can keep the browser for the whole test suite.
 
@@ -83,11 +79,8 @@ The first way to have a clean and flexible organization of tests is to have simp
 As the name suggests, it means separating your code into three steps:
 
 - **Arrange:** You may need some environment setup; go to the page to test, login. This is only preparation work for the test case.
-    
 - **Act:** You perform an action that will create a change.
-    
 - **Assert:** You can then assert that the state of the web app is as expected.
-    
 
 You can either add comments to make the usage of the pattern explicit or simply add newlines to separate the steps.
 
@@ -111,7 +104,7 @@ test("test", async ({ page }) => {
 });
 ```
 
-Like other popular test frameworks, describe helps you to group related tests together. We also have beforeAll, afterAll, beforeEach, afterEach hooks for set up and teardown respectively for all, and for each test of a describe.2
+Like other popular test frameworks, describe helps you to group related tests together. We also have `beforeAll, afterAll, beforeEach, afterEach` hooks for set up and teardown respectively for all, and for each test of a describe.2
 
 describe and hooks
 ```Typescript
@@ -165,7 +158,9 @@ Tip
 
 To verify your pattern and rules without running the tests, you can simply use the --list option.
 
+```
 npx playwright test --list
+```
 
 #### Fine-Grained Rules with Tags
 
@@ -200,11 +195,8 @@ You can use test folder, pattern, and tags in Playwright configuration file, but
 Consider Listing [2-6](https://learning.oreilly.com/library/view/practical-playwright-test/9798868821608/html/663122_1_En_2_Chapter.xhtml#PC11).
 
 - Checkout project will override the test directory.
-    
 - TV excludes tests that can’t run on TV, with a custom device setup.
-    
 - Mobile uses the Pixel 5 device definition.
-    
 
 Then you can either run all or select a specific project. For example, checkout tests with npx playwright test --project=checkout
 
@@ -240,21 +232,16 @@ export default defineConfig({
 });
 ```
 
-There is one last practice to help you organize your tests. If you have many tests with different goals and setup, you might want to consider having multiple playwright.config.ts files.
+There is one last practice to help you organize your tests. If you have many tests with different goals and setup, you might want to consider having ==multiple playwright.config.ts files.==
 
 #### blur, focus, and Low-Level Actions
 All the methods we’ve seen perform actionability check and focus the input. Here are some ways to have more control:
 
-- Actionability check can be bypassed with the force option.
-    
-- blur and focus can be called manually.
-    
-- page.mouse can move the mouse, click, perform mouse down and up, trigger scroll wheel.
-    
-- page.keyboard gives you access to the keyboard. You can press a key, repeat, key down and up.
-    
-- dispatchEvent is available to send a standard or custom event.
-    
+- Actionability check can be bypassed with the `force` option.
+- `blur` and `focus` can be called manually.
+- `page.mouse` can move the mouse, click, perform mouse down and up, trigger scroll wheel.
+- `page.keyboard` gives you access to the keyboard. You can press a key, repeat, key down and up.
+- `dispatchEvent` is available to send a standard or custom event.
 
 These are low-level and are usually not necessarily, so I advise using them sparingly.
 
@@ -266,20 +253,17 @@ If you are developing a website or an application, my first advice is to do less
 The next best thing is to block these annoyances if they perturb your test.
 
 1. 1.
-    
     If its behavior is consistent, like a one-time cookie banner at the start of a new session, you should dismiss it as part of your test. Click on the “OK” button from the overlay, and carry on with the rest of the test.
-    
 2. 2.
-    
     You may not have to do anything: maybe it is not blocking for the test. Or performing an action on another element will make it disappear.
-    
 3. 3.
-    
     If it’s random or appears on several occasions during the test, you should consider addLocatorHandler.
 
 As the name suggests, this is to add a function that will handle the overlay if the designated Locator appears. We accept cookies in the following example.
 
-```
+Playwright Guide - https://playwright.dev/docs/api/class-page#page-add-locator-handler
+
+```Typescript
 const overlay = page.getByTitle("Consent window");
 await page.addLocatorHandler(overlay, async () => {
   await overlay
@@ -293,28 +277,21 @@ await page.addLocatorHandler(overlay, async () => {
 
 A more radical way is to remove the Element from the DOM by executing JavaScript from within the tested page.
 
-```
+```Typescript
 const overlay = page.getByTitle("Consent window");
-
 await page.addLocatorHandler(overlay, async () => {
-
   await overlay.evaluate((el) => el.remove());
-
 });
-
 // test starts
-
 // ...
 ```
 
-As for window.alert(), confirm(), or prompt() dialogs, they are automatically dismissed by Playwright. If you want to manage them, you’ll have to do it through page.on('dialog') event.
+As for `window.alert(), confirm(), or prompt()` dialogs, they are automatically dismissed by Playwright. If you want to manage them, you’ll have to do it through `page.on('dialog')` event.
 
 Web-first assertions are also called auto-retrying assertions. I prefer the first one, as it conveys the meaning that it is based on the DOM. One interesting thing to note is that these assertions are asynchronous for two reasons:
 
 - Playwright drives browsers via their debug protocol in a client–server manner; between the test runner and the browser. This client–server architecture is asynchronous by nature. If you forget to await your actions and assertions, you are just doing “fire and forget” and your tests will be unstable.
-    
 - Playwright will retry automatically web-first assertions until they are satisfied as part of its auto-waiting mechanism. This tackles flakiness by introducing waiting if necessary.
-    
     For example, if you expect an element to be visible at a given time you might have issues. It might work most of the time on your machine. But you may have overlooked that the component needs hydration from network, or make calculation, or reads the local storage. These time-consuming actions may be extremely fast on your machine, but might be a tad slower on the Continuous Integration, or on a computer with less horsepower than yours, or on a low-end mobile with a 3G network…
     
 
@@ -322,14 +299,13 @@ Warning
 
 Don't forget to await your web-first assertions! If you think Playwright auto-waiting is too long, you can adjust the retry timeout per expect or in the configuration file.
 
-
 ### Snapshots
 
 Snapshot testing is a common practice that consists of taking a snapshot of something, an Object, DOM, an image, and comparing it to a reference file previously saved. The assertion fails if the two snapshots do not match.
 
 In the case of Playwright, it can be useful to assert API response. We will see later that it can also be handy for approval testing.
 
-```
+```Typescript
 expect(JSON.stringify(json.data)).toMatchSnapshot();
 ```
 
@@ -343,7 +319,7 @@ Warning
 
 Be careful to not over-rely on snapshot tests. They are convenient and fast, but don't overlook changes and update snapshots files without review. By doing so, your tests lose value as you may easily let bugs slip.
 
-toMatchSnapshot() makes comparison on strings. It can also compare images, but this is not encouraged anymore. Instead, you should use the dedicated toHaveScreenshot() for visual regression tests.
+`toMatchSnapshot()` makes comparison on strings. It can also compare images, but this is not encouraged anymore. Instead, you should use the dedicated `toHaveScreenshot()` for visual regression tests.
 
 ### Aria Snapshots
 This is the latest addition to Playwright snapshots, and probably the most useful of the three. Let’s explore this assertion in detail.
