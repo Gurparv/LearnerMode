@@ -422,11 +422,8 @@ Or on the contrary, you can be strict:
 The /children can be set to
 
 - contain (default): Matches if all specified children are present in order
-    
 - equal: Matches if the children exactly match the specified list in order
-    
 - deep-equal: Matches if the children exactly match the specified list in order, including nested children
-    
 
 I personally love ARIA snapshot because it focuses on what is important. First, they break when they should: meaningful content changed, or content structure was affected. Second, they don’t break on unimportant changes: a CSS class changed, a developer did some refactoring, and a `<span>` was introduced. ARIA snapshots are ideal to quickly look for regression by having some check that nothing broke.
 
@@ -439,13 +436,10 @@ Callbacks can be confusing, and cause what is called “callback hell” when yo
 A Promise has three states: pending, fulfilled, and rejected.
 
 - Pending is the default state.
-    
 - Fulfilled means it is done; it can also hold the result value.
-    
 - Rejected is the error state; it can hold the error reason.
-    
 
-You can use .then() to execute a function when a Promise resolves, but then we’ll be back to callback hell as we nest calls within each other. A great syntax to improve that is await:
+You can use `.then()` to execute a function when a Promise resolves, but then we’ll be back to callback hell as we nest calls within each other. A great syntax to improve that is await:
 
 ```
 await page.goto("https://www.example.com");
@@ -462,11 +456,11 @@ test('get started link', async ({ page }) => {
 
 The most common mistake I see is to don’t wait for asynchronous code when needed.
 
-Mainly two things are asynchronous in Playwright Tests: actions and assertions. Actions like goto() or click() will happen in the browser land. It means that Playwright will send a request to the browser through CDP, Juggler, or WebKit protocol. So, just like a network request, it is asynchronous. Some assertions expect().to...() will be asynchronous too. The web-first assertions are asynchronous because they depend on the browser, and they benefit from the auto-retry mechanism.
+==Mainly two things are asynchronous in Playwright Tests: actions and assertions. Actions like goto() or click() will happen in the browser land==. It means that Playwright will send a request to the browser through CDP, Juggler, or WebKit protocol. So, just like a network request, it is asynchronous. Some assertions expect().to...() will be asynchronous too. The web-first assertions are asynchronous because they depend on the browser, and they benefit from the auto-retry mechanism.
 
 The functions I mentioned all return a Promise. First, you can check the Playwright documentation; you also probably have a hint of the returned type in your IDE. Second, because the type is set in TypeScript, we can use ESLint to ensure there are no dangling Promises.
 
-You can use the typescript-eslint rule no-floating-promises. I usually add eslint-plugin-playwright as well because it will catch many more things.
+You can use the typescript-eslint rule no-floating-promises. I usually add `eslint-plugin-playwright` as well because it will catch many more things.
 
 Another common mistake is to wait for synchronous code when it is not needed.
 
@@ -490,7 +484,7 @@ Playwright documentation has a great example of such advanced usage: you click o
 
 The problem is, you are locked if you wait for the new tab before clicking. If you do it at the same time without waiting, you have a race condition. The solution is to wait for both and continue when both Promise are fulfilled.
 
-```
+```Typescript
 // wait for popup AND click
 const [newPage] = await Promise.all([
   page.waitForEvent('popup'),
@@ -516,18 +510,17 @@ console.log(await newPage.title());
 
 In Listing [2-14](https://learning.oreilly.com/library/view/practical-playwright-test/9798868821608/html/663122_1_En_2_Chapter.xhtml#PC46), we can notice
 
-- line 2: How we call page.waitForEvent() before the click() that will trigger the event
-    
-- line 4: We await the popupPromise after the click, but before using the new page
+- line 2: How we call `page.waitForEvent()` before the click() that will trigger the event
+- line 4: We await the `popupPromise` after the click, but before using the new page
 
 ## Configure Playwright Test
 Playwright Test can be configured at many different levels; let’s untangle this.
 
 ### Configuration File
 
-playwright.config.ts centralizes Playwright Test settings and project configuration. We’ll list some interesting configuration points in this part, but there are many more. I advise you to play with it while reading this part; you can’t go wrong as TypeScript will help us find typos and provides auto-completion.
+`playwright.config.ts` centralizes Playwright Test settings and project configuration. We’ll list some interesting configuration points in this part, but there are many more. I advise you to play with it while reading this part; you can’t go wrong as TypeScript will help us find typos and provides auto-completion.
 
-Keep in mind that playwright.config.ts will affect Playwright Test, and tooling such as the UI mode or Playwright Test for VS Code as well.
+Keep in mind that `playwright.config.ts` will affect Playwright Test, and tooling such as the UI mode or Playwright Test for VS Code as well.
 
 #### Top-Level Options
 
@@ -537,7 +530,7 @@ There are a bunch of settings linked with parallelism and the test runner: fully
 
 reporter allows selecting one or more test reports to generate. I find the syntax for reporter really odd. You can set one reporter as a string, or reporters as an Array of … Arrays.
 
-```
+```Typescript
 // Single reporter
 reporter: 'html',
 reporter: [['html']],
@@ -564,7 +557,6 @@ use {
 If url is specified, Playwright Test will wait for it to be ready (i.e., return an HTTP code 2xx, 3xx, 400-403). This ensures two things:
 
 - Tests will start after the script is run, without using clunky scripting that may not be cross-platform, or a third-party solution.
-    
 - The server is up and running. If it’s not, Playwright will stop here even before trying to run tests. I find the default timeout of 60 seconds to be excessive, so adjusting it seems fitting. reuseExistingServer allows running your dev server locally when you are developing an application, and reuse it with Playwright. It has no benefit in Continuous Integration, hence the reuseExistingServer: !process.env.CI
 
 #### Test Use
@@ -599,7 +591,7 @@ A project is a group of tests with the same configuration.
 
 Projects can either be used to run all tests with different configurations, or a set of tests per project. Projects can have the settings of use and some of the top-levels. Again, don’t hesitate to experiment
 
-```
+```Typescript
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
@@ -628,24 +620,16 @@ In Listing [2-16](https://learning.oreilly.com/library/view/practical-playwright
 The most common usages for projects are
 
 - A specific set of tests with one configuration. Like the checkout tests that we can run with npx playwright test --project=checkout
-    
 - Different device configurations to run tests against.
-    
 
 A device is defined as follows; you may set one or more of these settings:
 
 - viewport: The pages’ width and height
-    
 - userAgent: Many systems rely on user agent to identify a device
-    
 - deviceScaleFactor: Linked to the Device Pixel Ratio, we’ll see more on that in the emulation chapter
-    
 - isMobile: Indication for the tests; it will be available as a fixture
-    
 - hasTouch
-    
 - defaultBrowserType: Can be either chromium, firefox, or webkit
-    
 
 You’ve probably noticed the usage of devices, imported from Playwright Test. They are device definition for your convenience. You can use JavaScript’s spread syntax on a device definition to use it.
 
@@ -661,7 +645,7 @@ Maybe you’ve noticed the usage of the env variable process.env.CI in the confi
 
 Because playwright.conf.ts and test files are, well, TypeScript, they are particularly flexible. To go further, you can use dotenv. It’s a Node.js module that loads environment variables from a .env file.
 
-```
+```Typescript
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 dotenv.config({ path: '.env' });
@@ -676,7 +660,7 @@ export default defineConfig({
 It’s really handy to switch between environments. In Listing [2-17](https://learning.oreilly.com/library/view/practical-playwright-test/9798868821608/html/663122_1_En_2_Chapter.xhtml#PC54), dotenv will attempt to load the .env.production file according to NODE_ENV. It will fall back to .env if needed
 
 Using different .env files
-```
+```Typescript
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 - dotenv.config({ path: '.env' });
@@ -765,21 +749,13 @@ I love using Playwright Test for VS Code because of one reason: it lets you run 
 
 Here is my workflow when writing Playwright test:
 1. 1.
-    
     **Generate**
-    
     I usually first create my test with Record new. If the file exists, I can use Record at cursor.
-    
 2. 2.
-    
     **Verify**
-    
     Then I execute what I just generated, to verify that my configuration and latest additions to the test are working as intended. If not, I fix whatever is needed to fix.
-    
 3. 3.
-    
     **Refactor**
-    
     Clean it up, refactor it, and rerun it to verify that it still works. I recommend using Turn on Continuous Run to have a watch mode: when the test file is saved, the test will re-run.
 
 ![[Pasted image 20261214132039.png]]
@@ -793,19 +769,12 @@ Here is the cool thing: when you Record at cursor, it will use whatever state fr
 This chapter was quite dense. Don’t hesitate to practice and come back later with a new perspective on this part.
 
 We covered
-
 - **Actions** on links, forms, but also drag and drop or file upload
-    
 - A detailed review of **assertions**
-    
 - Keep in mind that **web-first assertions** verify things in the browser. This is **asynchronous**!
-    
 - Snapshots, visual regression testing, and the better **Aria snapshots**
-    
 - How and where to configure Playwright Test
-    
 - Tooling and my workflow to **Generate, Verify, and Refactor**
-    
 
 The next chapter is dedicated to a key notion of Playwright: Locators.
 

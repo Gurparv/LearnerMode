@@ -261,3 +261,140 @@ https://playwright.dev/docs/actionability#forcing-actions
 
 Playwright Guide - https://playwright.dev/docs/api/class-page#page-add-locator-handler
 
+---
+
+https://playwright.dev/docs/release-notes
+
+---
+
+Accessibility testing
+https://playwright.dev/docs/accessibility-testing
+https://playwright.dev/docs/aria-snapshots#aria-snapshots
+
+---
+
+https://playwright.dev/docs/test-sharding
+
+## Realistic Hands-on Plan
+
+### Phase 1: Local Rehearsal (10 min, no CI needed)
+
+This lets you verify the full shard → blob → merge cycle before touching CI.
+
+```
+# 1. Write config with conditional reporter
+# playwright.config.ts
+import { defineConfig } from '@playwright/test';
+export default defineConfig({
+  testDir: './tests',
+  fullyParallel: true,
+  reporter: process.env.CI ? 'blob' : ['list'],
+});
+```
+
+```
+# 2. Run 4 shards sequentially (simulate 4 CI runners)
+CI=1 npx playwright test --shard=1/4
+CI=1 npx playwright test --shard=2/4
+CI=1 npx playwright test --shard=3/4
+CI=1 npx playwright test --shard=4/4
+```
+
+Each run writes a `.zip` into `blob-report/`. ⁠ Since blob filenames include the shard number, they don't clash — you can run all 4 and they coexist in the same folder. ⁠
+
+```
+# 3. Merge
+npx playwright merge-reports --reporter=html ./blob-report
+# 4. Open
+npx playwright show-report
+```
+
+If you see all tests in one report, you're ready for CI.
+
+### Phase 2: GitHub Actions (the real thing)
+
+Create `.github/workflows/playwright.yml`:
+
+```
+name: Playwright Tests
+
+on: [push]
+
+jobs:
+  playwright-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false          # ← critical: let all shards finish even if one fails
+      matrix:
+        shardIndex: [1, 2, 3, 4]
+        shardTotal: [4]
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+
+      - name: Upload blob report
+        if: ${{ !cancelled() }}   # ← upload even if tests failed
+        uses: actions/upload-artifact@v4
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: blob-report
+          retention-days: 1
+
+  merge-reports:
+    runs-on: ubuntu-latest
+    if: ${{ !cancelled() }}       # ← run merge even when shards failed
+    needs: [playwright-tests]     # ← waits for ALL 4 shards
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+
+      - name: Download blob reports
+        uses: actions/download-artifact@v4
+        with:
+          pattern: blob-report-*
+          merge-multiple: true    # ← flatten all into one folder
+          path: all-blob-reports
+
+      - name: Merge into HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14
+```
+
+**Push to a branch, watch the Actions tab.** You'll see 4 parallel test jobs + 1 merge job. ⁠ Download the `playwright-report` artifact and open `index.html` — one unified report.
+
+### Phase 3: Things to break on purpose (learning by failure)
+
+|   |   |
+|---|---|
+|What to try|What you'll learn|
+|Remove `fail-fast: false`|One shard fails → others get cancelled → merge gets partial/missing blobs|
+|Remove `if: ${{ !cancelled() }}` on upload|Failed shard skips upload → merge report is missing that shard's tests|
+|Remove `merge-multiple: true` on download|Blobs land in subfolders → `merge-reports` can't find them|
+|Set `shardTotal: [4]` but only write 2 tests|See how Playwright distributes (some shards get 0 tests)|
+|Add a deliberately failing test|Confirm the merged report shows the failure with screenshot + trace|
+
+---
+
+### Why this is "realistic"
+
+- You're using **GitHub's free tier** (2,000 min/month for private repos, unlimited for public). 4 shards × ~2 min each = ~8 min per push. You can iterate freely.
+    
+- The local rehearsal in Phase 1 catches config mistakes before you burn CI minutes.
+    
+- The "break on purpose" phase is where you actually _understand_ why each line exists — reading docs tells you _what_, breaking things tells you _why_.
