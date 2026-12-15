@@ -281,7 +281,7 @@ https://playwright.dev/docs/test-sharding
 
 This lets you verify the full shard → blob → merge cycle before touching CI.
 
-```
+```Typescript
 # 1. Write config with conditional reporter
 # playwright.config.ts
 import { defineConfig } from '@playwright/test';
@@ -299,6 +299,24 @@ CI=1 npx playwright test --shard=2/4
 CI=1 npx playwright test --shard=3/4
 CI=1 npx playwright test --shard=4/4
 ```
+
+Issue -> Each shard **overwrites** `blob-report/` by default, so after shard 4 runs, only shard 4's zip remains. `merge-reports` then only sees one shard's data (or an empty/invalid folder).
+
+**Fix — isolate each shard's output:**
+```
+CI=1 PLAYWRIGHT_BLOB_OUTPUT_DIR=blob-1 npx playwright test --shard=1/4
+CI=1 PLAYWRIGHT_BLOB_OUTPUT_DIR=blob-2 npx playwright test --shard=2/4
+CI=1 PLAYWRIGHT_BLOB_OUTPUT_DIR=blob-3 npx playwright test --shard=3/4
+CI=1 PLAYWRIGHT_BLOB_OUTPUT_DIR=blob-4 npx playwright test --shard=4/4
+
+# Collect all zips into one folder
+mkdir -p all-blob-reports
+cp blob-1/*.zip blob-2/*.zip blob-3/*.zip blob-4/*.zip all-blob-reports/
+
+npx playwright merge-reports --reporter=html ./all-blob-reports
+npx playwright show-report --host 0.0.0.0   
+```
+
 
 Each run writes a `.zip` into `blob-report/`. ⁠ Since blob filenames include the shard number, they don't clash — you can run all 4 and they coexist in the same folder. ⁠
 
@@ -378,16 +396,74 @@ jobs:
 
 **Push to a branch, watch the Actions tab.** You'll see 4 parallel test jobs + 1 merge job. ⁠ Download the `playwright-report` artifact and open `index.html` — one unified report.
 
-### Phase 3: Things to break on purpose (learning by failure)
+##### Explanation
+## How it works
+
+The workflow has **two jobs** that run sequentially:
+
+### Job 1: `playwright-tests` (the shards)
+
+```
+shard 1/4 ──► runs 25% of tests ──► uploads blob-report-1
+shard 2/4 ──► runs 25% of tests ──► uploads blob-report-2   (all 4 run in parallel)
+shard 3/4 ──► runs 25% of tests ──► uploads blob-report-3
+shard 4/4 ──► runs 25% of tests ──► uploads blob-report-4
+```
+
+Key details:
 
 |   |   |
 |---|---|
-|What to try|What you'll learn|
-|Remove `fail-fast: false`|One shard fails → others get cancelled → merge gets partial/missing blobs|
-|Remove `if: ${{ !cancelled() }}` on upload|Failed shard skips upload → merge report is missing that shard's tests|
-|Remove `merge-multiple: true` on download|Blobs land in subfolders → `merge-reports` can't find them|
-|Set `shardTotal: [4]` but only write 2 tests|See how Playwright distributes (some shards get 0 tests)|
-|Add a deliberately failing test|Confirm the merged report shows the failure with screenshot + trace|
+|Line|Why|
+|`fail-fast: false`|Without this, GitHub **cancels the other 3 shards** the moment one fails. You'd never get a complete report.|
+|`matrix.shardIndex: [1,2,3,4]`|Spawns 4 parallel jobs, each passing `--shard=1/4`, `--shard=2/4`, etc.|
+|`--shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}`|Tells Playwright "you are shard N of M" — it deterministically picks your slice of tests.|
+|`if: ${{ !cancelled() }}` on upload|By default, a step only runs if all prior steps passed. This ensures the blob is uploaded **even when tests fail** (which is when you need the report most).|
+|`retention-days: 1`|Blob zips are intermediate; the merge job reads them within minutes. No need to keep them long.|
+
+### Job 2: `merge-reports` (the combiner)
+
+```
+download blob-report-1 ─┐
+download blob-report-2 ─┼──► all-blob-reports/ ──► merge-reports ──► playwright-report/ (HTML)
+download blob-report-3 ─┤
+download blob-report-4 ─┘
+```
+
+|   |   |
+|---|---|
+|Line|Why|
+|`needs: [playwright-tests]`|Waits for **all 4 shards** to finish before starting.|
+|`if: ${{ !cancelled() }}`|Runs the merge even if some shards failed. Without it, the merge job is skipped exactly when you need it.|
+|`pattern: blob-report-*`|Matches all 4 artifacts by name prefix.|
+|`merge-multiple: true`|**Flattens** all 4 artifacts into one flat directory. Without it, you'd get `all-blob-reports/blob-report-1/`, `all-blob-reports/blob-report-2/`, etc. — and `merge-reports` wouldn't find the zips.|
+|`npx playwright merge-reports --reporter html ./all-blob-reports`|Reads all `.zip` files in that folder and produces one combined HTML report.|
+|`retention-days: 14`|The final HTML report is what humans look at; keep it for two weeks.|
+
+### The full data flow
+
+```
+push
+ └─► 4 parallel jobs (shards)
+       each: run tests → write blob-report/*.zip → upload as artifact
+ └─► 1 merge job (after all shards)
+       download all zips → flatten → merge → HTML report → upload as artifact
+```
+
+### Why not just run all tests in one job?
+
+4 shards × 4 cores each = **~16x parallelism** across 4 GitHub runners. A 10-minute suite becomes ~2.5 minutes. The only cost is the merge step (~10 seconds).
+
+### Phase 3: Things to break on purpose (learning by failure)
+
+|                                              |                                                                           |
+| -------------------------------------------- | ------------------------------------------------------------------------- |
+| What to try                                  | What you'll learn                                                         |
+| Remove `fail-fast: false`                    | One shard fails → others get cancelled → merge gets partial/missing blobs |
+| Remove `if: ${{ !cancelled() }}` on upload   | Failed shard skips upload → merge report is missing that shard's tests    |
+| Remove `merge-multiple: true` on download    | Blobs land in subfolders → `merge-reports` can't find them                |
+| Set `shardTotal: [4]` but only write 2 tests | See how Playwright distributes (some shards get 0 tests)                  |
+| Add a deliberately failing test              | Confirm the merged report shows the failure with screenshot + trace       |
 
 ---
 
@@ -398,3 +474,8 @@ jobs:
 - The local rehearsal in Phase 1 catches config mistakes before you burn CI minutes.
     
 - The "break on purpose" phase is where you actually _understand_ why each line exists — reading docs tells you _what_, breaking things tells you _why_.
+
+
+
+---
+https://playwright.dev/docs/trace-viewer

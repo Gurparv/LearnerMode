@@ -19,11 +19,8 @@ We will this how to build a pipeline to run Playwright test. In this chapter, I 
 The steps of our pipeline will be as follows:
 
 - Checkout our code
-    
 - Install dependencies
-    
 - Install Playwright Browsers
-    
 - Run the tests
 
 Also, look at the end of this part to learn about **act**, a tool to try your pipelines locally.
@@ -56,9 +53,7 @@ The next step is to install the test project Node.js dependencies with the comma
 It has several advantages for Continuous Integration:
 
 - It’s a clean install; you have no risks of using previous or outdated files.
-    
 - An installation with the lock file is faster since it will not perform package resolution.
-    
 - It’s always the exact same versions, which is good for stable, reproducible builds.
 
 ```Yaml title=playwright.yml
@@ -144,13 +139,9 @@ Maybe you noticed that the resulting workflow file `playwright.yml` is almost id
 Running your pipeline locally has great benefit when writing actions file:
 
 - The feedback loop is much shorter. You’ll get your build, or an error message, in seconds instead of minutes.
-    
 - You don’t use cloud power. Sometimes it is paid, so you can save money by using act.
-    
 - No need to git push stuff over and over.
-    
 - Don’t mess with your runners; leave it to your co-workers to use.
-    
 
 You can find act install instruction on its website: [https://nektosact.com](https://nektosact.com/).
 
@@ -172,17 +163,11 @@ Then just use act command line with the event to run.
 The official Playwright documentation has examples for the most popular solutions:
 
 - Azure Pipelines
-    
 - CircleCI
-    
 - Jenkins
-    
 - Bitbucket Pipelines
-    
 - GitLab CI
-    
 - Google Cloud Build
-    
 - Drone
 
 Our GitHub Workflow has to install everything needed to run the tests. GitLab CI, among others, have a different approach: the runner usually relies on Docker images. By using the official Docker images, it will make you save time and bandwidth by not downloading and installing browsers every time. As we said earlier, it is difficult to cache browsers with their dependencies. By using an official Docker image for Playwright, we can skip entirely the install Playwright step as seen in Listing 4-5.
@@ -219,13 +204,8 @@ Docker containers are more lightweight than virtual machines because they rely o
 Docker is very useful in CI, and this will be our main usage with Playwright Test. It is useful because you won’t need to set up an OS, install Node.js, or install Playwright browsers and their dependencies every time you run end-to-end tests on your CI pipelines. Moreover, caching is easy since you already have everything in the Docker image.
 
 Sometimes, it is also handy to run Playwright Test from Docker locally. There are two cases where it is useful:
-1. 1.
-    
-    Your OS does not comply with the Playwright Test system requirements we’ve seen in the first chapter. Maybe your Windows or macOS version is too old, or maybe you are not using a Debian-like Linux distribution.
-    
-2. 2.
-    
-    You are doing visual testing. We’ll see later on that the rendering of a web application does not only depend on the browser, but also the fonts installed, and many small details linked with the Operating System.
+1. Your OS does not comply with the Playwright Test system requirements we’ve seen in the first chapter. Maybe your Windows or macOS version is too old, or maybe you are not using a Debian-like Linux distribution.
+2. You are doing visual testing. We’ll see later on that the rendering of a web application does not only depend on the browser, but also the fonts installed, and many small details linked with the Operating System.
 
 ### Use Official Docker Image with GitHub Actions
 
@@ -295,23 +275,16 @@ We want to update snapshots, inside a Docker container. We’ll use a throwaway 
 Explanation of the docker run command line arguments used in Listing [4-8](https://learning.oreilly.com/library/view/practical-playwright-test/9798868821608/html/663122_1_En_4_Chapter.xhtml#PC14):
 
 - `--rm` – Automatically removes the container when it exits
-    
 - `-v $PWD:/app` – Binds the current directory with /app in the container
-    
 - `-w /app` – Working directory
-    
 - `--network=host` – Use the host network
-    
 - `--ipc=host` – Playwright Documentation recommendation for Chromium
-    
 - mcr.microsoft.com/playwright:v1.55.0-noble – The Docker image to use; change it to your own if needed
-    
 - `bash -c "npx playwright test snapshot -u"` – bash executable, with a command
 
 Another possibility that I didn’t explain earlier is to tune the acceptable error rate to make `toHaveScreenshot()` a bit more lax. You can do it with
 
 - `maxDiffPixels` – An option to set the acceptable number of different pixels
-    
 - `maxDiffPixelRatio` – To set an acceptable ratio of different pixels/total, as a number between 0 and 1
 
 `toHaveScreenshot()` is based on `pixelmatch`, an image comparator that works at the pixel-level. There is also an experimental comparator ssim-cie94, based on structural similarity. It should give better results ignoring antialiasing differences.
@@ -433,21 +406,15 @@ Playwright Test offers several built-in reporters. Basically, you can separate t
 For humans:
 
 - HTML reporter is by far the most useful. It will create a folder that can be served as a web page. It holds results for the tests and any attachments: trace, screenshot, video.
-    
 - List prints a line for each test being run.
-    
 - Line is more concise; it’s meant for interactive terminal, as it will update a line with the latest finished test.
-    
 - Dot is even more concise: one dot per test.
 
 For machines:
 
 - JUnit will create an XML report with the format of the popular Java test framework. This format is understood by a variety of tooling. I used it to report test results in GitLab CI for example.
-    
 - JSON creates a report with a format specific to Playwright Test.
-    
 - Blob is mainly used for merging test results from several test runners (sharding, see Chapter [5](https://learning.oreilly.com/library/view/practical-playwright-test/9798868821608/html/663122_1_En_5_Chapter.xhtml)).
-    
 - The GitHub reporter adds annotations when running in GitHub Actions.
 
 As we’ve seen previously, you can set several reporters and configure them. Also, we can use the CI environment variable to have a differentiated behavior locally and in Continuous Integration.
@@ -525,53 +492,23 @@ Playwright’s Traces show command history, browser console, network, screenshot
 Here are the options to consult the traces of a test:
 
 - Directly from the HTML report.
-    
 - Download it and launch the Trace viewer from CLI.
-    
     npx playwright show-trace trace.zip
-    
 - Use the online trace viewer [https://trace.playwright.dev](https://trace.playwright.dev/).
-    
     Either by uploading the trace file or by passing the URL with the path to a publicly accessible zip. [https://trace.playwright.dev/?trace=<trace.zip>](https://trace.playwright.dev/%253Ftrace%253D%253ctrace.zip%253e)
 
 ![[Pasted image 20261214112223.png]]
 
 Here is an overview of the Trace viewer as seen in Figure 4-3:
-1.	
-Timeline with DOM events and screenshots
-
- 
-2.	
-Calls to Playwright, i.e., actions and assertions
-
- 
-3.	
-Pick Locator
-
- 
-4.	
-DOM snapshot
-
- 
-5.	
-Test a Locator
-
- 
-6.	
-Details on each call, e.g., goto with the parameters used
-
- 
-7.	
-Console of the browser during the test
-
- 
-8.	
-Check the source code of the test
-
- 
-9.	
-Network calls
-
+1.	Timeline with DOM events and screenshots
+2.	Calls to Playwright, i.e., actions and assertions
+3.	Pick Locator
+4.	DOM snapshot
+5.	Test a Locator
+6.	Details on each call, e.g., goto with the parameters used
+7.	Console of the browser during the test
+8.	Check the source code of the test
+9.	Network calls
 
 Warning - Be careful on how and to whom you share your trace files. Traces hold many information, some of them might be sensitive. For example, network calls may give clues on API endpoints, network headers may leak API token, response JSON may hold more data than it is shown in the User Interface. There is the code source of your test as well. In some cases, in can be the source code of your app (think source maps).
 Note that you can customize the recording options.
@@ -599,9 +536,7 @@ Once you’ve clicked on a network call, you’ll get more details: URL, method,
 With the request, you can
 
 - Copy as cURL – e.g., for debug purpose.
-    
 - Copy as Fetch – to execute as JavaScript.
-    
 - Copy as Playwright – it will use the request API, useful for API testing with Playwright Test.
 
 #### And More
@@ -615,11 +550,8 @@ By this point, you must have a good understanding of what happened and what shou
 There are several ways to debug a Playwright test; we’ll see here what I personally find useful. In order, I’d recommend
 
 - VS Code debugging
-    
 - UI mode in addition to adjust Locators easily
-    
 - Inspector if you don’t use VS Code
-    
 
 #### Playwright Test for VS Code
 
@@ -644,11 +576,8 @@ npx playwright test --debug
 The `--debug` option will make a number of changes in execution:
 
 - Browser launches in headed mode
-    
 - Playwright Inspector appears
-    
 - Default timeout is unset
-    
 - Max failures is 1
 
 
