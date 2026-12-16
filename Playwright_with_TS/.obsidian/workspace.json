@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 6.md",
+                "file": "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Done_Chapter 6.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 6"
+              "title": "Done_Chapter 6"
             }
           },
           {
@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Practical Playwright Test/Chapter 6 - Extending Playwright Test.md",
+                "file": "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Done_Chapter 11.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Chapter 6 - Extending Playwright Test"
+              "title": "Done_Chapter 11"
             }
           }
         ],
@@ -200,14 +200,27 @@
       "bases:Create new base": false
     }
   },
-  "active": "ab650a7ac82847a2",
+  "active": "9a8fb0a8cf6b3249",
   "lastOpenFiles": [
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261216123845.png",
+    "Pasted image 20261216121835.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261216121822.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261216113409.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261216112750.png",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/TODO Chapter 10.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Done_Chapter 11.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/TODO Chapter 9.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 5.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Done_Chapter 6.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Done_Chapter 1.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 3.md",
+    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 2.md",
+    "Practical Playwright Test/Chapter 6 - Extending Playwright Test.md",
     "Practical Playwright Test/Chapter 5 - Make It Fast.md",
     "Practical Playwright Test/New learnings.md",
     "Practical Playwright Test/Chapter 4 - Continuous Integration.md",
     "Practical Playwright Test/Chapter 2 - Write tests Efficiently.md",
     "Practical Playwright Test/Chapter 9 -  Gain Confidence Thanks to Reliable Tests.md",
-    "Practical Playwright Test/Chapter 6 - Extending Playwright Test.md",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214132105.png",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214132039.png",
     "Practical Playwright Test/Chapter 8 - Mocking and Emulation.md",
@@ -216,32 +229,19 @@
     "Practical Playwright Test/Chapter 11 - Beyond End-to-End Testing.md",
     "Pasted image 20261214121036.png",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214121027.png",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214120839.png",
-    "Pasted image 20261214120820.png",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214120312.png",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Archive Screenshots/Pasted image 20261214120134.png",
     "Practical Playwright Test/Architecture.md",
     "Practical Playwright Test/Useful Resources to Get You Started.md",
     "Practical Playwright Test/Chapter 12 - Solving the Test frameworks puzzle.md",
     "Practical Playwright Test/Chapter 10 - Automation and More with Playwright.md",
     "Practical Playwright Test/Chapter 7 - Fixtures Deep Dive.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 3.md",
     "Untitled/desktop.ini",
     "Practical Playwright Test",
     "Playwright",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 5.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 2.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 1.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/Book Content/Chapter 6.md",
     "Playwright_Tesco_Learnings/Mocks, APIs/1. Globs and Patterns.md",
     "Playwright_Tesco_Learnings/Framework Architecture/Tesco Framework.md",
     "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/4. Maintaining Playwright Tests.md",
     "Playwright_Tesco_Learnings/Playwright Concepts 2/Playwright Network and Typescript Concepts - Learning Guide.md",
     "Playwright_Tesco_Learnings/Playwright Concepts 2",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/3. Creating Tests with Playwrighta.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/2. Playwright Installation and Configuration.md",
-    "Playwright_Faraz_Kehlani_Hands_On_Automated_Testing/DONE_ButchMayhew_Course1/1. Introduction.md",
-    "Playwright_Tesco_Learnings/Mocks, APIs/5. Playwright API Testing & Route-Based Assertions.md",
     "Playwright_JS/Playwright_JS_ME_INPROGRESS/Playwright Test",
     "Playwright_JS/Playwright_JS_ME_INPROGRESS"
   ]

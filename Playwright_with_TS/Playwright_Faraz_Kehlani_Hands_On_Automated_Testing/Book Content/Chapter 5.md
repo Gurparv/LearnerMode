@@ -353,8 +353,8 @@ http://mdn.io/Promise/all.
 ```
 
 Even when the network request succeeds, the fixture performs an additional
-check in the browser: it inspects the image’s naturalWidth property. A value
-of 0 means the image content is invalid and therefore treated as broken.
+check in the browser: it inspects the image’s `naturalWidth` property. A value
+of `0` means the image content is invalid and therefore treated as broken.
 All detected issues are collected in an array. If the array isn’t empty, the test
 fails and provides a clear error message listing each broken image.
 
@@ -388,3 +388,8 @@ export const test = base.extend({
 });
 ```
 
+By wrapping the base test with `base.extend()`, we are introducing a new fixture (`noConsoleErrors`) that integrates automatically into the test life cycle. This means that any test using test from this file will automatically benefit from console error monitoring without needing to write extra code in every test file.
+
+Inside the fixture, Playwright attaches an event listener to the page object that listens for `console` events emitted by the browser. Each time a `console` message is logged, the fixture checks whether the message type is error. If it is, the message text is pushed into an array called consoleErrors(). This effectively collects all JavaScript errors that appear in the page’s console while the test is running
+
+We can use this fixture like this:
