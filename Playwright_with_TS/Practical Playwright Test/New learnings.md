@@ -479,3 +479,27 @@ push
 
 ---
 https://playwright.dev/docs/trace-viewer
+
+---
+https://playwright.dev/docs/test-reporters#blob-reporter
+https://playwright.dev/docs/trace-viewer
+https://playwright.dev/docs/release-notes#-run-tests-with-bun
+https://playwright.dev/docs/aria-snapshots#aria-snapshots
+https://playwright.dev/docs/accessibility-testing
+https://playwright.dev/agent-cli/commands/screenshots-pdf
+https://playwright.dev/agent-cli/commands/test-debugging
+https://playwright.dev/agent-cli/commands/tracing
+https://playwright.dev/agent-cli/sessions
+https://playwright.dev/mcp/configuration/browser-extension
+
+https://playwright.dev/mcp/configuration/user-profile
+
+https://playwright.dev/mcp/tools/console
+
+https://playwright.dev/mcp/tools/pdf
+
+https://playwright.dev/docs/release-notes#version-149
+
+https://playwright.dev/mcp/configuration/options
+
+https://playwright.dev/docs/test-components#migration-from-the-experimental-packages
