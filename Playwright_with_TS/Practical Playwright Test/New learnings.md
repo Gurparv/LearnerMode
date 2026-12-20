@@ -503,3 +503,92 @@ https://playwright.dev/docs/release-notes#version-149
 https://playwright.dev/mcp/configuration/options
 
 https://playwright.dev/docs/test-components#migration-from-the-experimental-packages
+
+
+```Typescript
+import { defineConfig, devices } from 'playwright/test';
+
+export default defineConfig ({
+    use: {
+        headless : true,
+        locale: 'en-GB'
+    },
+
+    //workers: '50%',
+    workers: 1,
+
+    timeout : 30_000,
+
+    expect : {
+        timeout: 10_000,
+    },
+
+    testDir: 'tests/',
+
+    projects: [
+        {name: 'chromium' , use: devices['Desktop Chrome']},
+        {name: 'firefox' , use: devices['Desktop Firefox']},
+        {name: 'edge' , use: devices['Desktop Edge']},
+    ],
+
+    reporter : process.env.CI ? 'blob' : 'html',
+
+});
+
+```
+
+```Typescript
+import {test, expect} from 'playwright/test';
+
+test.only('demo test', async({page,headless,browserName})=>{
+
+    await page.goto('https://playwright.dev/docs/writing-tests');
+    const EXPECTED_TITLE = 'Writing tests | Playwright';
+    await expect(page).toHaveTitle(EXPECTED_TITLE);
+
+    console.log(headless);
+    console.log(browserName);
+    if (headless) {
+        console.log('Running in headless mode');
+    }
+    else {
+        console.log('Running in headed mode');
+    }
+});
+
+```
+
+```Typescript
+import {test,expect, chromium } from 'playwright/test';
+
+let browser:any;
+let context:any;
+let page:any;
+
+test.beforeAll('launch browser',async()=>{
+    browser = await chromium.launch();
+    context = await browser.newContext();
+
+});
+
+test.beforeEach('initialize page',async()=>{
+    page = await context.newPage();
+});
+
+test.afterEach('kill page',async()=>{
+    await page.close();
+});
+
+
+test.skip('without fixture', async()=>{
+    await page.goto('https://playwright.dev/docs/writing-tests');
+    const EXPECTED_TITLE = 'Writing tests | Playwright';
+    await expect(page).toHaveTitle(EXPECTED_TITLE);
+});
+
+test.afterAll('close browser',async()=>{
+    await context.close();
+    await browser.close();
+});
+
+```
